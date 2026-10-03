@@ -9,7 +9,6 @@ import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.fabricmc.fabric.api.client.keymapping.v1.KeyMappingHelper;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.resources.Identifier;
-import org.lwjgl.glfw.GLFW;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -26,8 +25,8 @@ public class SaveMod implements ClientModInitializer {
 	@Override
 	public void onInitializeClient() {
         KeyMapping.Category key_category = KeyMapping.Category.register(Identifier.fromNamespaceAndPath("savemod", "main"));
-		KeyMapping openList = KeyMappingHelper.registerKeyMapping(new KeyMapping("key.savemod.open_list", InputConstants.Type.KEYSYM, GLFW.GLFW_KEY_UNKNOWN, key_category));
-		KeyMapping save = KeyMappingHelper.registerKeyMapping(new KeyMapping("key.savemod.save", InputConstants.Type.KEYSYM, GLFW.GLFW_KEY_UNKNOWN, key_category));
+		KeyMapping openList = KeyMappingHelper.registerKeyMapping(new KeyMapping("key.savemod.open_list", InputConstants.Type.KEYBOARD, 0, key_category));
+		KeyMapping save = KeyMappingHelper.registerKeyMapping(new KeyMapping("key.savemod.save", InputConstants.Type.KEYBOARD, 0, key_category));
 
 		ClientTickEvents.END_CLIENT_TICK.register(client -> {
 			if (openList.isDown() && client.hasSingleplayerServer() && !client.getSingleplayerServer().isPublished())
