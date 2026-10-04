@@ -1,5 +1,6 @@
 package com.github.rashnain.savemod.gui;
 
+import com.mojang.blaze3d.platform.InputConstants;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.EditBox;
@@ -31,7 +32,7 @@ public class NameSaveScreen extends Screen {
         if (super.keyPressed(keyEvent))
             return true;
 
-        if (getFocused() == nameBox && keyEvent.input() == 257 || keyEvent.input() == 335) {
+        if (getFocused() == nameBox && keyEvent.input() == InputConstants.KEY_RETURN || keyEvent.input() == InputConstants.KEY_NUMPADENTER) {
             consumer.accept(nameBox.getValue());
             return true;
         }

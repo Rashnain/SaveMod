@@ -4,6 +4,7 @@ import com.github.rashnain.savemod.SaveMod;
 import com.github.rashnain.savemod.config.SaveModConfig;
 import com.github.rashnain.savemod.gui.SelectSaveScreen;
 import com.llamalad7.mixinextras.sugar.Local;
+import com.mojang.blaze3d.platform.InputConstants;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.worldselection.WorldSelectionList;
@@ -45,7 +46,7 @@ public abstract class WorldEntryMixin extends WorldSelectionList.Entry {
 
     @Inject(method = "keyPressed", at = @At(value = "HEAD"), cancellable = true)
     public void keyPressed(final KeyEvent event, CallbackInfoReturnable<Boolean> cir) {
-        if (event.input() == 262) {
+        if (event.input() == InputConstants.KEY_RIGHT) {
             SaveMod.worldDir = summary.getLevelId();
             Minecraft.getInstance().gui.setScreen(new SelectSaveScreen(list.getScreen(), () -> list.returnToScreen()));
             cir.setReturnValue(true);
