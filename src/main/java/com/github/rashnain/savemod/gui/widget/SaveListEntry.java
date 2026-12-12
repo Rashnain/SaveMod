@@ -6,16 +6,17 @@ import com.github.rashnain.savemod.gui.NameSaveScreen;
 import com.github.rashnain.savemod.util.ZipUtil;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.components.ObjectSelectionList;
 import net.minecraft.client.gui.components.toasts.SystemToast;
 import net.minecraft.client.gui.screens.ConfirmScreen;
 import net.minecraft.client.gui.screens.GenericMessageScreen;
 import net.minecraft.client.input.MouseButtonEvent;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.Util;
 import org.apache.commons.io.FileUtils;
+import org.jspecify.annotations.NonNull;
 
 import java.io.IOException;
 import java.nio.file.Files;
@@ -47,7 +48,7 @@ public class SaveListEntry extends ObjectSelectionList.Entry<SaveListEntry> {
     }
 
     @Override
-    public Component getNarration() {
+    public @NonNull Component getNarration() {
         return Component.nullToEmpty(save.getSaveName());
     }
 
@@ -68,7 +69,7 @@ public class SaveListEntry extends ObjectSelectionList.Entry<SaveListEntry> {
     }
 
     @Override
-    public void extractContent(GuiGraphicsExtractor graphics, int mouseX, int mouseY, boolean hovered, float delta) {
+    public void extractContent(GuiGraphicsExtractor graphics, boolean hovered) {
         int x = this.getContentX();
         int y = this.getContentY();
         String displayName = save.getSaveName();
@@ -79,13 +80,13 @@ public class SaveListEntry extends ObjectSelectionList.Entry<SaveListEntry> {
         graphics.text(client.font, folderNameAndLastPlayedDate, x + 32 + 3, y + 1 + client.font.lineHeight + 2, -0x808080);
         graphics.text(client.font, fileSize, x + 32 + 3, y + 1 + client.font.lineHeight * 2 + 2, -0x808080);
 
-        graphics.blit(RenderPipelines.GUI_TEXTURED, UNKNOWN_SERVER_LOCATION, x, y, 0.0f, 0.0f, 32, 32, 32, 32);
+        graphics.blit(GuiPipeline.TEXTURED, UNKNOWN_SERVER_LOCATION, x, y, 0.0f, 0.0f, 32, 32, 32, 32);
 
         if (hovered) {
             graphics.fill(x, y, x + 32, y + 32, -0x5F6F6F70);
-            int pixelsBeforeStartButton = mouseX - x;
+            int pixelsBeforeStartButton = graphics.mouseX() - x;
             Identifier texture = pixelsBeforeStartButton <= 32 ? JOIN_HIGHLIGHTED_TEXTURE : JOIN_TEXTURE;
-            graphics.blitSprite(RenderPipelines.GUI_TEXTURED, texture, x, y, 32, 32);
+            graphics.blitSprite(GuiPipeline.TEXTURED, texture, x, y, 32, 32);
         }
     }
 

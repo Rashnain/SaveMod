@@ -9,6 +9,7 @@ import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.gui.screens.options.OptionsSubScreen;
 import net.minecraft.network.chat.CommonComponents;
 import net.minecraft.network.chat.Component;
+import org.jspecify.annotations.NonNull;
 
 public class OptionsScreen extends OptionsSubScreen {
 
@@ -26,7 +27,7 @@ public class OptionsScreen extends OptionsSubScreen {
         optionList.addBig(SaveModConfig.compression);
         addWidget(optionList);
 
-        addRenderableWidget(Button.builder(CommonComponents.GUI_DONE, button -> onClose()
+        addRenderableWidget(Button.builder(CommonComponents.GUI_DONE, _ -> onClose()
         ).bounds(width / 2 - 100, height - 27,200, 20).build());
     }
 
@@ -34,9 +35,9 @@ public class OptionsScreen extends OptionsSubScreen {
     protected void addOptions() {}
 
     @Override
-    public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float delta) {
-        super.extractRenderState(graphics, mouseX, mouseY, delta);
-        optionList.extractRenderState(graphics, mouseX, mouseY, delta);
+    public void extractRenderState(@NonNull GuiGraphicsExtractor graphics) {
+        super.extractRenderState(graphics);
+        optionList.extractRenderState(graphics);
         graphics.centeredText(font, title, width / 2, 12, -1);
     }
 

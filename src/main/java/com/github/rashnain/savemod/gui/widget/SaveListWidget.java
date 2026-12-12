@@ -7,6 +7,7 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.components.ObjectSelectionList;
 import net.minecraft.client.gui.screens.Screen;
 import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.NonNull;
 
 import java.io.File;
 import java.util.*;
@@ -31,7 +32,7 @@ public class SaveListWidget extends ObjectSelectionList<SaveListEntry> {
     }
 
     @Override
-    public void removeEntryFromTop(SaveListEntry entry) {
+    public void removeEntryFromTop(@NonNull SaveListEntry entry) {
         super.removeEntryFromTop(entry);
     }
 

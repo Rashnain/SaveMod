@@ -8,6 +8,7 @@ import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.input.KeyEvent;
 import net.minecraft.network.chat.CommonComponents;
 import net.minecraft.network.chat.Component;
+import org.jspecify.annotations.NonNull;
 
 import java.util.function.Consumer;
 
@@ -28,7 +29,7 @@ public class NameSaveScreen extends Screen {
     }
 
     @Override
-    public boolean keyPressed(KeyEvent keyEvent) {
+    public boolean keyPressed(@NonNull KeyEvent keyEvent) {
         if (super.keyPressed(keyEvent))
             return true;
 
@@ -54,18 +55,18 @@ public class NameSaveScreen extends Screen {
         else
             message = Component.translatable("savemod.name.rename");
 
-        addRenderableWidget(Button.builder(message, button -> consumer.accept(nameBox.getValue())
+        addRenderableWidget(Button.builder(message, _ -> consumer.accept(nameBox.getValue())
         ).bounds(width / 2 - 150 - 5, height / 2 + 25, 150, 20).build());
 
-        addRenderableWidget(Button.builder(CommonComponents.GUI_CANCEL, button -> onClose()
+        addRenderableWidget(Button.builder(CommonComponents.GUI_CANCEL, _ -> onClose()
         ).bounds(width / 2 + 5, height / 2 + 25, 150, 20).build());
 
         setInitialFocus(nameBox);
     }
 
     @Override
-    public void extractRenderState(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float delta) {
-        super.extractRenderState(guiGraphics, mouseX, mouseY, delta);
+    public void extractRenderState(@NonNull GuiGraphicsExtractor guiGraphics) {
+        super.extractRenderState(guiGraphics);
         if (previousName == null || previousName.isEmpty())
             guiGraphics.centeredText(font, Component.translatable("savemod.name.title.new"), width / 2, height / 2 - 45, -1);
         else

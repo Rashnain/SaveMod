@@ -7,10 +7,10 @@ import com.llamalad7.mixinextras.sugar.Local;
 import com.mojang.blaze3d.platform.InputConstants;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.screens.worldselection.WorldSelectionList;
 import net.minecraft.client.input.KeyEvent;
 import net.minecraft.client.input.MouseButtonEvent;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.level.storage.LevelStorageSource;
 import net.minecraft.world.level.storage.LevelSummary;
@@ -54,11 +54,11 @@ public abstract class WorldEntryMixin extends WorldSelectionList.Entry {
     }
 
     @Inject(method = "extractContent", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/GuiGraphicsExtractor;fill(IIIII)V"))
-    public void extractContent(final GuiGraphicsExtractor graphics, final int mouseX, final int mouseY, final boolean hovered, final float a, CallbackInfo ci) {
+    public void extractContent(final GuiGraphicsExtractor graphics, final boolean hovered, CallbackInfo ci) {
         if (SaveModConfig.worldEntries.get()) {
-            int pixelsAfterSaveListButton = mouseX - (getContentX() + getContentWidth() - 32);
+            int pixelsAfterSaveListButton = graphics.mouseX() - (getContentX() + getContentWidth() - 32);
             Identifier texture = pixelsAfterSaveListButton >= 0 ? JOIN_HIGHLIGHTED_TEXTURE : JOIN_TEXTURE;
-            graphics.blitSprite(RenderPipelines.GUI_TEXTURED, texture, getContentX() + getContentWidth() - 32, getContentY(), 32, 32);
+            graphics.blitSprite(GuiPipeline.TEXTURED, texture, getContentX() + getContentWidth() - 32, getContentY(), 32, 32);
         }
     }
 
